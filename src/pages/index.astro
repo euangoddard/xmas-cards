@@ -1,16 +1,162 @@
 ---
-
+import "../styles/global.css";
+import { cards } from "../data/cards";
 ---
 
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>My Christmas Cards</title>
+  </head>
+  <body class="min-h-screen bg-slate-50 font-sans text-slate-900">
+    <header class="sticky top-0 z-10 bg-white px-4 py-12 text-center shadow-sm">
+      <h1
+        class="text-4xl font-extrabold tracking-tight text-red-700 md:text-5xl"
+      >
+        Christmas Cards Archive
+      </h1>
+      <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600">
+        A collection of my annual Christmas card designs, journeying back
+        through the years.
+      </p>
+    </header>
+
+    <main class="mx-auto max-w-4xl px-4 py-12">
+      <div
+        class="relative space-y-16 before:absolute before:inset-0 before:ml-5 before:h-full before:w-0.5 before:-translate-x-px before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent md:before:mx-auto md:before:translate-x-0"
+      >
+        {
+          cards.map((card, index) => (
+            <div class="group is-active relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-4 border-white bg-slate-200 text-slate-500 shadow group-[.is-active]:bg-red-600 group-[.is-active]:text-emerald-50 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                <span class="text-xs font-bold">
+                  {card.year.toString().slice(-2)}
+                </span>
+              </div>
+
+              <div class="w-[calc(100%-4rem)] rounded-xl border border-slate-100 bg-white p-6 shadow-md transition-shadow duration-300 hover:shadow-xl md:w-[calc(50%-2.5rem)]">
+                <div class="flex flex-col gap-4">
+                  <div class="flex items-baseline justify-between">
+                    <h2 class="text-2xl font-bold text-slate-800">
+                      <a
+                        href={card.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="transition-colors hover:text-red-600"
+                      >
+                        {card.title}
+                      </a>
+                    </h2>
+                    <span class="rounded-full bg-red-50 px-2 py-1 text-sm font-semibold text-red-600">
+                      {card.year}
+                    </span>
+                  </div>
+
+                  <a
+                    href={card.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="block h-48 w-full overflow-hidden rounded-lg bg-slate-100 shadow-inner transition-opacity hover:opacity-90"
+                  >
+                    {card.image.startsWith("http") ||
+                    card.image.startsWith("/") ? (
+                      <div class="relative h-full w-full overflow-hidden">
+                        <img
+                          src={card.image}
+                          alt={`${card.title} Preview`}
+                          class="parallax-image absolute top-0 left-0 h-[150%] w-full object-cover will-change-transform"
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <div
+                        class={`h-full w-full ${card.image} flex items-center justify-center text-lg font-medium text-white/50`}
+                      >
+                        {card.title} Preview
+                      </div>
+                    )}
+                  </a>
+
+                  <p class="leading-relaxed text-slate-600">{card.synopsis}</p>
+
+                  <div class="mt-2 flex items-center justify-between gap-3">
+                    <a
+                      href={card.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="flex items-center gap-1 text-sm font-semibold text-red-600 hover:text-red-700"
+                    >
+                      View Project &rarr;
+                    </a>
+                    <a
+                      href={card.githubLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="inline-flex items-center text-slate-400 hover:text-slate-900"
+                      aria-label={`View ${card.title} on GitHub`}
+                      title={`View ${card.title} on GitHub`}
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        class="h-5 w-5"
+                      >
+                        <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.184 6.839 9.504.5.092.682-.217.682-.483 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.463-1.11-1.463-.908-.62.069-.608.069-.608 1.004.07 1.532 1.032 1.532 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.339-2.221-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.025A9.564 9.564 0 0 1 12 6.844c.85.004 1.705.115 2.504.337 1.909-1.295 2.748-1.025 2.748-1.025.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.847-2.337 4.695-4.566 4.944.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.749 0 .268.18.579.688.481C19.138 20.2 22 16.447 22 12.021 22 6.484 17.523 2 12 2z" />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </main>
+
+    <footer class="py-8 text-center text-sm text-slate-400">
+      &copy; 2014-{new Date().getFullYear()}
+      <a
+        class="underline transition-colors hover:text-red-600"
+        href="https://github.com/euangoddard"
+        target="_blank"
+        rel="noopener noreferrer">Euan Goddard</a
+      >
+    </footer>
+    <script is:inline>
+      document.addEventListener(
+        "scroll",
+        () => {
+          const images = document.querySelectorAll(".parallax-image");
+          images.forEach((img) => {
+            const container = img.parentElement;
+            const rect = container.getBoundingClientRect();
+            const viewportHeight = window.innerHeight;
+
+            // Calculate progress: 0 when entering from bottom, 1 when leaving top
+            const totalDistance = viewportHeight + rect.height;
+            const scrolledDistance = viewportHeight - rect.top;
+            let progress = scrolledDistance / totalDistance;
+
+            // Clamp progress to 0-1 range for safety, though we only animate in view
+            progress = Math.max(0, Math.min(1, progress));
+
+            // Only animate if in view (with a small buffer)
+            if (progress > 0 && progress < 1) {
+              // Calculate max movement needed to show full image height
+              const movementRange = img.offsetHeight - container.offsetHeight;
+
+              // Move from 0 (top aligned) to -movementRange (bottom aligned)
+              const translate = -1 * progress * movementRange;
+              img.style.transform = `translateY(${translate}px)`;
+            }
+          });
+        },
+        { passive: true },
+      );
+    </script>
+  </body>
 </html>
