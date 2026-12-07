@@ -10,6 +10,26 @@ export interface Card {
 
 export const cards: Card[] = [
   {
+    year: 2026,
+    title: "Season's Greetings from Oxford",
+    synopsis:
+      "Peer into a snow globe of Oxford at Christmas. Spin it, zoom in, shake up a blizzard over the spires and the festive tree, then step inside the globe to wander among the snow-capped colleges under a winter moon.",
+    image: "/2026.webp",
+
+    link: "https://xmas-26.euans.space/",
+    githubLink: "https://github.com/euangoddard/xmas-2026",
+  },
+  {
+    year: 2026,
+    title: "One Year to Save Christmas",
+    synopsis:
+      "A re-release of my 2014 clicker game. Father Christmas has come home to an empty workshop: the elves have walked out, the reindeer have gone and the sleigh has vanished. You have from Boxing Day to Christmas Day, a year squeezed into twelve real minutes, to build the presents, find the reindeer and get 935 million gifts airborne.",
+    image: "/2026-present-delivery.webp",
+
+    link: "https://xmas-present-delivery.euans.space/",
+    githubLink: "https://github.com/euangoddard/xmas-present-delivery",
+  },
+  {
     year: 2025,
     title: "A Holly & Ivy Killing",
     synopsis:
